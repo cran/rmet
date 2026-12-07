@@ -48,6 +48,7 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -470,7 +471,7 @@ values miss the peaks between readings:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>from_extremes <span class="ot">&lt;-</span> <span class="fu">inmet_daily</span>(x)<span class="sc">$</span>temp_max_c</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>from_hourly <span class="ot">&lt;-</span> <span class="fu">inmet_daily</span>(x[, <span class="fu">setdiff</span>(<span class="fu">names</span>(x), <span class="st">&quot;temp_max_prev_c&quot;</span>)])<span class="sc">$</span>temp_max_c</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="fu">summary</span>(from_extremes <span class="sc">-</span> from_hourly)</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA&#39;s </span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs </span></span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;  0.0000  0.3000  0.5000  0.5707  0.8000  2.3000       4</span></span></code></pre></div>
 <p>At Porto Alegre in 2023 the hourly readings underestimate the daily
 maximum by about half a degree on average, and by more than two degrees

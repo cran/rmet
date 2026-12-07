@@ -49,6 +49,12 @@ table(filled$temp_dry_c_filled, useNA = "ifany")
 inmet_nearest(c(-30.03, -23.55), c(-51.23, -46.63), n = 2, source = "bundled")[
   , c("location", "rank", "station_code", "station_name", "distance_km")]
 
+## ----reference, eval = FALSE--------------------------------------------------
+# rain <- inmet_official_normals("precip")
+# rain[rain$station_code == "A801", ]
+# 
+# inmet_et0_at(data.frame(latitude = -30.05, longitude = -51.17))
+
 ## ----availability-------------------------------------------------------------
 inmet_availability(dest_dir = file.path(tempdir(), "rmet-vignette-cache"))
 

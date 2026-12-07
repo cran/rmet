@@ -1,7 +1,7 @@
 Package: rmet
 Type: Package
 Title: Download and Read Brazilian Meteorological Data from INMET
-Version: 0.4.0
+Version: 0.5.0
 Authors@R: person("Rodrigo Fonseca", "Villa",
                   email = "rodrigo03.villa@gmail.com",
                   role = c("aut", "cre"),
@@ -25,15 +25,16 @@ Language: en-US
 License: GPL (>= 3)
 URL: https://github.com/rodrigosqrt3/rmet
 BugReports: https://github.com/rodrigosqrt3/rmet/issues
-RoxygenNote: 7.3.3
 Imports: curl (>= 4.0), jsonlite
-Suggests: spelling, testthat (>= 3.0.0), knitr, rmarkdown, sf, withr
+Suggests: nanoparquet, openxlsx, readxl, spelling, terra, testthat (>=
+        3.0.0), knitr, rmarkdown, sf, withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: yes
-Packaged: 2026-11-12 14:56:29 UTC; rodri
+Packaged: 2026-12-06 08:38:59 UTC; rodri
 Author: Rodrigo Fonseca Villa [aut, cre] (ORCID:
     <https://orcid.org/0009-0005-2938-2270>)
 Maintainer: Rodrigo Fonseca Villa <rodrigo03.villa@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-11-12 15:20:02 UTC
+Date/Publication: 2026-12-07 09:10:09 UTC

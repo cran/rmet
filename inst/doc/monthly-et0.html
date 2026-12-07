@@ -48,6 +48,7 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -391,7 +392,7 @@ usual measure of the drying power of the air:</p>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;  Mean   :1.8670     Mean   :0.67634   Mean   :20.86  </span></span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:2.2669     3rd Qu.:0.93302   3rd Qu.:24.45  </span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  Max.   :3.4621     Max.   :5.10102   Max.   :45.60  </span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  NA&#39;s   :3          NA&#39;s   :3         NA&#39;s   :3</span></span></code></pre></div>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  NAs    :3          NAs    :3         NAs    :3</span></span></code></pre></div>
 <p>The wind components follow the meteorological convention: the
 direction is where the wind comes <em>from</em>, so a wind from the west
 (270 degrees) has a positive <code>wind_u_ms</code> (it blows towards
@@ -540,16 +541,26 @@ other places from the stations by inverse-distance weighting:</p>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 2        1    2         B808                   CACHOEIRINHA   13.427377</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 3        2    1         A701            SAO PAULO - MIRANTE    6.057680</span></span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 4        2    2         A771         SAO PAULO - INTERLAGOS   19.991750</span></span></code></pre></div>
+<p>Two reference products need no station data.
+<code>inmet_official_normals()</code> reads the official INMET normals
+for 1991-2020, and <code>inmet_et0_at()</code> samples the maps of
+design reference evapotranspiration for Brazil (Dias et al. 2020, <a href="doi:10.5281/zenodo.3946836" class="uri">doi:10.5281/zenodo.3946836</a>) at any points. Both download
+once into the cache and need the optional packages readxl and terra, so
+they are not run here:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>rain <span class="ot">&lt;-</span> <span class="fu">inmet_official_normals</span>(<span class="st">&quot;precip&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>rain[rain<span class="sc">$</span>station_code <span class="sc">==</span> <span class="st">&quot;A801&quot;</span>, ]</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="fu">inmet_et0_at</span>(<span class="fu">data.frame</span>(<span class="at">latitude =</span> <span class="sc">-</span><span class="fl">30.05</span>, <span class="at">longitude =</span> <span class="sc">-</span><span class="fl">51.17</span>))</span></code></pre></div>
 </div>
 <div id="finding-stations-with-data" class="section level2">
 <h2>8. Finding stations with data</h2>
 <p>Before downloading and reading, <code>inmet_availability()</code>
 lists the stations and periods in archives that are already in the
 cache, using only the file names:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">inmet_availability</span>(<span class="at">dest_dir =</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;rmet-vignette-cache&quot;</span>))</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt; [1] station_code state        year         start        end         </span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; [6] n_files     </span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; &lt;0 linhas&gt; (ou row.names de comprimento 0)</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">inmet_availability</span>(<span class="at">dest_dir =</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;rmet-vignette-cache&quot;</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="co">#&gt; [1] station_code state        year         start        end         </span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; [6] n_files     </span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; &lt;0 linhas&gt; (ou row.names de comprimento 0)</span></span></code></pre></div>
 <p>With a populated cache it has one row per station and year. To keep
 the cache somewhere else for a whole session, set
 <code>options(rmet.cache_dir = &quot;path&quot;)</code> or the environment
